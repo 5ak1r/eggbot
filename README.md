@@ -5,6 +5,11 @@ I'll add an actual list of features eventually.
 
 ## CHANGELOG
 
+### v0.1.10
+eggbot's avatars have been added to the repository
+The avatar will now change after the first message is sent per month (retrying every 30 minutes upon failure) according to the number on the files (e.g. November = month 11, so it will use 11.png as the avatar)
+Any month that does not have an image yet will default to 0.png
+
 ### v0.1.9
 !rank exists now - for anyone not in the top 20 (not on leaderboard), they can see their level and xp
 Leaderboard and !rank also show total and percentage xp required to level!

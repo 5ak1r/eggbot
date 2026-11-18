@@ -1,16 +1,24 @@
 const { Client, IntentsBitField, Partials } = require("discord.js");
+const express = require("express");
 const mongoose = require("mongoose");
+
+const fs = require("fs");
+const path = require("path");
+
 const Egg = require("./models/egg");
 const Fool = require("./models/fool");
 const Level = require("./models/level");
-const express = require("express");
 
-const config = require("./utils/config");
 const { SendAnnouncement } = require("./utils/announcement");
+const config = require("./utils/config");
+const { GetData, SaveData } = require("./utils/data");
 const { AssignRole } = require("./utils/role");
+
 const { GetLeaderboard } = require("./commands/leaderboard");
 
 const voiceTimes = new Map();
+
+let data = GetData();
 
 mongoose
   .connect(config.MONGODB_URI)
@@ -262,6 +270,7 @@ client.on("messageCreate", async (message) => {
   }
 });
 
+// celsius and fahrenheit converter
 client.on("messageCreate", async (message) => {
   if (message.author.bot || !message.guild) return;
 
@@ -293,6 +302,37 @@ client.on("messageCreate", async (message) => {
     content: `${value}°${conversion.from} == ${converted}°${conversion.to}`,
     allowedMentions: { parse: [] }
   });
+});
+
+// monthly pfp updater
+client.on("messageCreate", async (message) => {
+  if (message.author.bot || !message.guild) return;
+
+  const cooldown = 30 * 60 * 1000; // 30 min cooldown
+
+  const today = new Date();
+  const month = today.getMonth() + 1; // zero-indexed
+  const now = Date.now();
+
+  if (month === Number(data.avatarMonth)) return;
+  if (now - Number(data.avatarLastAttempt) < cooldown) return;
+
+  data.avatarLastAttempt = now;
+  SaveData(data);
+
+  let avatarPath = path.join(__dirname, 'avatars', `${month}.png`);
+
+  if (!fs.existsSync(avatarPath))
+    avatarPath = path.join(__dirname, 'avatars', '0.png');
+
+  try {
+    await client.user.setAvatar(avatarPath);
+
+    data.avatarMonth = month;
+    SaveData(data);
+  } catch (error) {
+    console.log("failed to update avatar");
+  }
 });
 
 // blue heart reactions

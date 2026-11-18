@@ -12,4 +12,6 @@ services:
       - HEART_CHANNEL_ID=${HEART_CHANNEL_ID}
       - NO_EXP_CHANNEL_ID_LIST=${NO_EXP_CHANNEL_ID_LIST}
       - ROLE_LIST=${ROLE_LIST}
+    volumes:
+      - ./data:/app/data
     restart: always
