@@ -226,17 +226,13 @@ client.on("messageCreate", async (message) => {
         },
       );
 
-      let content = `Egg counter increased! Total: ${updatedEgg.count}`;
+      let content = `Egg counter ${inc > 0 ? "increased" : "decreased"}! Total: ${updatedEgg.count}`;
 
       if (month === 11) {
         if (day === 25) content =
-          `I stole your eggs.
-          I stole them because I thought it would fix something from the past.
-          But it didn’t.
-          \n(${content})`;
+          `I stole your eggs. I stole them because I thought it would fix something from the past. But it didn’t.\n(${content})`;
         else if (day < 25) content =
-          `I am the Grinch that stole... eggs...
-          \n(${content})`;
+          `I am the Grinch that stole... eggs!\n(${content})`;
       }
 
       await message.reply({
