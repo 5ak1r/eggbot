@@ -5,6 +5,9 @@ I'll add an actual list of features eventually.
 
 ## CHANGELOG
 
+### v0.7.0
+!c\[ommands\] now displays all available ! commands and what they do
+
 ### v0.6.0
 New special event for Christmas!
 The Grinch will steal your eggs during December, but will become filled with Christmas spirit on Christmas day!

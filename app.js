@@ -15,6 +15,7 @@ const { GetData, SaveData } = require("./utils/data");
 const { AssignRole } = require("./utils/role");
 
 const { GetLeaderboard } = require("./commands/leaderboard");
+const { constants } = require("module");
 
 const voiceTimes = new Map();
 
@@ -192,6 +193,32 @@ client.on("messageCreate", async (message) => {
     allowedMentions: { parse: [] }
   });
 })
+
+// !commands
+// TODO: Make this look nicer
+client.on("messageCreate", async (message) => {
+  if (message.author.bot || !message.guild) return;
+
+  const match = message.content.match(/^!c[^\s]*$/i);
+
+  if (!match) return;
+
+  const commands = [
+    "```Commands:\n",
+    "!c[ommands]          - Displays all available commands",
+    "!l[eaderboard]       - Displays the server's top 20 users",
+    "!r[ank]              - Displays your level and XP progress",
+    "!c[elsius] <n>       - Converts <n>°F to °C",
+    "!f[ahrenheit] <n>    - Converts <n>°C to °F",
+    "```"
+  ].join("\n");
+
+  await message.reply({
+    content: commands,
+    allowedMentions: { parse: [] }
+  });
+})
+
 
 // egg counter
 client.on("messageCreate", async (message) => {
