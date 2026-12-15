@@ -200,10 +200,22 @@ client.on("messageCreate", async (message) => {
 
   if (triggers.some((word) => message.content.toLowerCase().includes(word))) {
     try {
+      const today = new Date();
+
+      const month = today.getMonth();
+      const day = today.getDate();
+
+      let inc = 1;
+
+      if (month === 11) {
+        if (day === 25) inc = 2;
+        else if (day < 25) inc = -1;
+      }
+
       const updatedEgg = await Egg.findOneAndUpdate(
         { server: message.guild.id },
         {
-          $inc: { count: 1 },
+          $inc: { count: inc },
           $setOnInsert: {
             server: message.guild.id,
           },
@@ -214,8 +226,21 @@ client.on("messageCreate", async (message) => {
         },
       );
 
+      let content = `Egg counter increased! Total: ${updatedEgg.count}`;
+
+      if (month === 11) {
+        if (day === 25) content =
+          `I stole your eggs.
+          I stole them because I thought it would fix something from the past.
+          But it didn’t.
+          \n(${content})`;
+        else if (day < 25) content =
+          `I am the Grinch that stole... eggs...
+          \n(${content})`;
+      }
+
       await message.reply({
-        content: `Egg counter increased! Total: ${updatedEgg.count}`,
+        content: content,
         allowedMentions: { parse: [] }
       });
     } catch (error) {

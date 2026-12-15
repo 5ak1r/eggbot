@@ -5,6 +5,11 @@ I'll add an actual list of features eventually.
 
 ## CHANGELOG
 
+### v0.1.11
+New special event for Christmas!
+The Grinch will steal your eggs during December, but will become filled with Christmas spirit on Christmas day!
+(Between Dec 1 - Dec 24, the egg counter decreases, but on Dec 25 it's increased by two for one day only)
+
 ### v0.1.10
 eggbot's avatars have been added to the repository
 The avatar will now change after the first message is sent per month (retrying every 30 minutes upon failure) according to the number on the files (e.g. November = month 11, so it will use 11.png as the avatar)
