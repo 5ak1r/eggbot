@@ -9,7 +9,7 @@ const Egg = require("./models/egg");
 const Fool = require("./models/fool");
 const Level = require("./models/level");
 
-const { SendAnnouncement } = require("./utils/announcement").default;
+const { SendAnnouncement } = require("./utils/announcement");
 const config = require("./utils/config");
 const { GetData, SaveData } = require("./utils/data");
 const { AssignRole } = require("./utils/role");
