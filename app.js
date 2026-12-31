@@ -80,6 +80,8 @@ client.on('guildMemberAdd', async (member) => {
       user: member.id
     });
 
+    user.save();
+
     return;
   };
 
