@@ -15,7 +15,6 @@ const { GetData, SaveData } = require("./utils/data");
 const { AssignRole } = require("./utils/role");
 
 const { GetLeaderboard } = require("./commands/leaderboard");
-const { constants } = require("module");
 
 const voiceTimes = new Map();
 
@@ -129,6 +128,16 @@ client.on("messageCreate", async (message) => {
     server: messageServer,
     user: messageUser
   });
+
+  if (!user) {
+    user = new Level({
+      server: messageServer,
+      user: messageUser,
+      xp: 0,
+      level: 0,
+      last: 0
+    });
+  }
 
   const cooldown = 60000;
   const now = Date.now();
